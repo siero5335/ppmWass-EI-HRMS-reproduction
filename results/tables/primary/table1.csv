@@ -1,0 +1,7 @@
+"library","method","hits","accuracy","MRR","difference"
+"RECETOX","ppmWass","106/117","90.60","0.924","—"
+"RECETOX","Cosine","99/117","84.62","0.892","5.98 [0.85, 11.97]"
+"RECETOX","Adapted Identity","100/117","85.47","0.904","5.13 [−0.82, 12.20]"
+"HREI-MSDB","ppmWass","77/84","91.67","0.947","—"
+"HREI-MSDB","Cosine","79/84","94.05","0.957","−2.38 [−6.17, 0.00]"
+"HREI-MSDB","Adapted Identity","77/84","91.67","0.947","0.00 [0.00, 0.00]"

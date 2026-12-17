@@ -1,0 +1,7 @@
+"perturbation_kind","magnitude_ppm","composite","cosine","entropy_unweighted","entropy_weighted","hellinger","ppm_wasserstein","weighted_cosine","comp05","identity_shared"
+"reference_anchor_error",0,1,1,1,1,1,1,1,1,1
+"reference_anchor_error",5,1,0.984447900466563,1,1,1,1,0.993779160186625,1,1
+"reference_anchor_error",10,0.998444790046656,0.961119751166407,1,1,1,1,0.967340590979782,1,0.995334370139969
+"reference_anchor_error",20,1,0.961119751166407,1,1,1,1,0.967340590979782,1,1
+"reference_anchor_error",50,1,0.959564541213064,1,1,1,1,0.968895800933126,1,1
+"reference_anchor_error",100,1,0.959564541213064,1,1,1,1,0.97045101088647,1,1

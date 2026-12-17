@@ -1,0 +1,8 @@
+"configuration","label","fragment_source","derived_source","w_frag","w_derived"
+"fragment_only","Fragment only","fragment","empty",1,0
+"anchored_only","Anchored differences only","empty","anchored",0,1
+"pairwise_only","Pairwise differences only","empty","pairwise",0,1
+"pooled_only","Pooled derived differences only","empty","pooled",0,1
+"fragment_plus_anchored","Fragment + anchored differences","fragment","anchored",0.7,0.3
+"fragment_plus_pairwise","Fragment + pairwise differences","fragment","pairwise",0.7,0.3
+"fragment_plus_pooled","Fragment + pooled derived differences","fragment","pooled",0.7,0.3

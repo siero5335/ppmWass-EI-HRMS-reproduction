@@ -1,0 +1,14 @@
+"dataset","metric","value"
+"CONTROLLED_RECETOX_HRMS","raw_msp_records",651
+"CONTROLLED_RECETOX_HRMS","filtered_spectra",608
+"CONTROLLED_RECETOX_HRMS","ri_available",608
+"CONTROLLED_RECETOX_HRMS","inchikey_available",608
+"CONTROLLED_RECETOX_HRMS","duplicate_full_inchikey_spectra",79
+"CONTROLLED_RECETOX_HRMS","duplicate_prefix_spectra",114
+"CONTROLLED_RECETOX_HRMS","hard_match_tolerance_ppm",15
+"CONTROLLED_RECETOX_HRMS","ppmWass_base_cost_ppm",15
+"CONTROLLED_RECETOX_HRMS","transition_multiplier",3
+"CONTROLLED_RECETOX_HRMS","saturation_width_ppm",45
+"CONTROLLED_RECETOX_HRMS","sinkhorn_epsilon",NA
+"CONTROLLED_RECETOX_HRMS","sinkhorn_iterations",NA
+"CONTROLLED_RECETOX_HRMS","n_cores",3

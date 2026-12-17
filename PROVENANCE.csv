@@ -1,0 +1,40 @@
+public_file,original_file,change
+R/setup.R,R24_full_643/R/setup.R; R/package.R; R/high_resolution.R,merged; load_spectra() replaces high_resolution.R; allow public validation version
+R/labels.R,R24_full_643/R/labels.R,comments; connectivity() helper
+R/scoring.R,R24_full_643/R/scoring.R; R/transport.R,merged; comments
+R/statistics.R,R24_full_643/R/statistics.R,comments
+R/resampling.R,R24_full_643/scripts/retrieval.R; rerank.R; additional_sensitivity.R,bootstrap draw streams moved into functions (same calls and order)
+analysis/primary/01_prepare.R,R24_full_643/scripts/prepare.R,name handling moved into two functions; comments
+analysis/primary/02_distances.R,R24_full_643/scripts/distances.R,comments
+analysis/primary/03_retrieval.R,R24_full_643/scripts/retrieval.R,draws from R/resampling.R; comments
+analysis/primary/04_sensitivity_tables.R,R24_full_643/scripts/additional_sensitivity.R,draws from R/resampling.R; comments
+analysis/primary/05_table1.R,R24_full_643/scripts/table1.R,output folder fixed to output/
+analysis/primary/06_rerank.R,R24_full_643/scripts/rerank.R,draws from R/resampling.R; single K = 10; comments
+analysis/primary/07_measured_pairs.R,R24_full_643/scripts/pairs.R,summary loop simplified; comments
+analysis/primary/08_figure1_data.R,R24_full_643/scripts/examples.R,comments
+analysis/primary/09_library_audit.R,R24_full_643/scripts/check_primary.R; annotations.R,merged; comparison with a local earlier run removed
+analysis/secondary/prepare_inputs.R,R24_full_643/scripts/secondary_input.R,mapping only in licensed mode
+analysis/secondary/run_secondary.R,R24_full_643/secondary.R,paths; controlled stage optional; OT audit moved to analysis/checks/ot_audit.sh
+analysis/secondary/prepare.R,R24_full_643/extra_checks/prepare.R,paths; generates perturb.R (identical to extra_checks/perturb.R except three path strings)
+analysis/secondary/additional_scores.R,R24_full_643/extra_checks/additional_scores.R,paths in the checkpoint key; comments
+analysis/secondary/run_perturbation_extra.sh,R24_full_643/extra_checks/one.sh; run_checks.command,paths; Git checks moved to analysis/checks/ot_audit.sh
+analysis/secondary/compare.R,R24_full_643/extra_checks/compare.R,paths
+analysis/checks/ot_audit.sh,R24_full_643/extra_checks/ot.sh,paths
+analysis/checks/verify_matrices.R,R24_full_643/extra_checks/verify_matrices.R,paths; release commit written in the script
+analysis/checks/s13_and_sinkhorn.R,manuscript/v13_work/audit.R,paths
+analysis/nominal/run_nominal.sh,R24_full_643/run_nominal.sh,uses original bundle and shared drivers
+analysis/nominal/commands/*.R,R24_full_643/nominal_code/*.R,drivers from ppmWass-validation 0693d24 with scoped lock cleanup
+analysis/nominal/subset_construction/*,history/subset_generation_scripts/*,Japanese comments and docstrings removed
+figures/figure1.R,R24_full_643/scripts/figure1.R,header comment
+figures/supplementary_figures.R,R24_full_643/scripts/legacy_figures.R,input folder from PW_FIGURE_INPUTS; Figure S1 drawn only if its input exists; header comment
+figures/figure_s6.R,R24_full_643/scripts/figureS6_v13.R,input from PW_S6_INPUT; output names without _v13
+figures/collect_figure_inputs.R,R24_full_643/scripts/figures.R,formatting; plotting calls moved to run_secondary.sh
+tests/identity.R,R24_full_643/tests/identity.R,comments
+tests/identity_reference.csv,R24_full_643/tests/identity_reference.csv,unchanged
+tests/expected_results.R,R24_full_643/tests/paper.R,updated to the v13 values (643 records); compare seven primary tables
+run_primary.sh,R24_full_643/primary.sh; scripts/run.R,paths
+run_secondary.sh,R24_full_643/run_all.sh; setup_secondary.sh; secondary.sh; finish.sh,public HRMS default; historical bundle opt-in
+redraw_figures.sh,redraw.sh,paths
+config.sh,R24_full_643/env.sh,paths as settings
+results/tables/*,table_data/*,folders renamed; nominal/ (licensed-library results) removed
+results/figure_inputs/*,figure_data/*,folders renamed; nominal_sensitivity_summary.csv removed
