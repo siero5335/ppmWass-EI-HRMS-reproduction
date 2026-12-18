@@ -58,7 +58,12 @@ patchwork 1.3.2 and ragg 1.5.2 (full session information in
 magrittr, stringr, readr, tidyr and Matrix. The secondary drivers also use
 pkgload 1.5.3, digest 0.6.39, jsonlite 2.0.0 and approxOT 1.2 (Sinkhorn
 diagnostic only; see `results/tables/secondary/main_clean/main_sessionInfo_tol15.txt`).
-No compiled code is used apart from that contained in these CRAN packages.
+
+We used `ot_method = "exact"` with the R package `transport` for the reported
+ppmWass searches and the primary reproduction run. The public version
+(0.0.3.9001) also includes an optional `exact_sparse` solver. Building this
+version from source requires Rcpp and a C++ compiler even though the study
+did not use `exact_sparse`.
 
 From this directory, get the public package source (0.0.3.9001) for validation:
 
