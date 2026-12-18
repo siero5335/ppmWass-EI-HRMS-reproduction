@@ -18,5 +18,5 @@ for step in 01_prepare 02_distances 03_retrieval 04_sensitivity_tables 05_table1
 done
 Rscript --vanilla figures/figure1.R
 Rscript --vanilla tests/expected_results.R
-Rscript --vanilla -e 'capture.output(sessionInfo(), file = "output/session.txt")'
+Rscript --vanilla -e 'for (p in c("ppmWass", "transport", "msentropy")) loadNamespace(p); capture.output(sessionInfo(), file = "output/session.txt")'
 echo DONE

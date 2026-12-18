@@ -22,6 +22,9 @@ required_arg <- function(name) {
 }
 
 EXPECTED_COMMIT <- "c17d44d10ef37f233fde847a2a0ddfad5afabe28"
+# The public tag v0.0.3 (commit 5ff9bb0) has the same file tree as the
+# archived commit above, so the package is checked by its tree.
+EXPECTED_TREE <- "4972883c9fd8e3bf952d22fa0825a38c03eb8ca2"
 ALLOWED_SETTINGS <- c(1, 2500, 5000, 7000)
 ALLOWED_SELECTED_SETTINGS <- c(1, 2500, 5000)
 METHODS <- c(
@@ -181,7 +184,8 @@ on.exit(unlink(lock_dir, recursive = TRUE, force = TRUE), add = TRUE)
 
 commit_before <- trimws(git_output(c("rev-parse", "HEAD"))[[1L]])
 status_before <- git_output(c("status", "--porcelain"))
-if (!identical(commit_before, EXPECTED_COMMIT)) fail("Package commit mismatch")
+tree_before <- trimws(git_output(c("rev-parse", "HEAD^{tree}"))[[1L]])
+if (!identical(tree_before, EXPECTED_TREE)) fail("Package tree mismatch")
 if (length(status_before)) fail("Package tree must be clean before bootstrap")
 
 per_query_path <- file.path(output_root, "nominal_sensitivity_per_query.csv")
@@ -714,7 +718,7 @@ atomic_write_lines(
   if (length(status_after)) status_after else "<clean>",
   file.path(provenance_dir, "bootstrap_git_status_after.txt")
 )
-if (!identical(commit_after, EXPECTED_COMMIT) || length(status_after)) {
+if (!identical(commit_after, commit_before) || length(status_after)) {
   fail("Package tree changed during bootstrap")
 }
 log_path <- file.path(logs_dir, "bootstrap_selected_setting.log")

@@ -43,7 +43,8 @@ run <- function(stage, script, options) {
 }
 
 # 1. Combined score in both libraries. Top-1 and MRR use full InChIKeys;
-#    P@1 uses the connectivity block.
+#    P@1 uses the connectivity block. The reported main_clean run used
+#    n_cores = 5 (Table S1); the core count does not change the results.
 retrieval <- list(methods = all_methods, tol_ppm = 15, ot_method = "exact", file_tag = "tol15",
                   boot = 1000, cluster_boot = 20000, seed = 20260430, parallel = "true", n_cores = 3)
 run("main_clean", "run_main_retrieval_publication", c(libraries, retrieval))

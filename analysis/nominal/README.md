@@ -9,7 +9,8 @@ bundle is distributed here.
 
 For an authorized local reproduction, use a fresh working directory. Set
 `PW_BUNDLE` to the absolute path of the original analysis bundle and
-`PW_PACKAGE` to its clean `code/ppmWass` checkout at `c17d44d`. From
+`PW_PACKAGE` to a clean ppmWass checkout at `c17d44d` or tag `v0.0.3`
+(same file tree). From
 the repository root, run `bash run_primary.sh` and then
 `bash run_secondary.sh --with-licensed`. Keep the bundle outside the repository.
 The launcher checks for the required files before computation.

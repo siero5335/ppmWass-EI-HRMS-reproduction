@@ -1,11 +1,12 @@
 #!/bin/bash
 # SI Section S2.7. Recompute the combined matrices from a clean checkout of
-# the release commit, compare them with secondary/main_clean, and run the
+# ppmWass 0.0.3 (tag v0.0.3 or the archived commit c17d44d, which share one
+# file tree), compare them with secondary/main_clean, and run the
 # exact-OT and Sinkhorn audit. Run from the top folder after run_secondary.sh.
 set -eu
 cd "$(dirname "$0")/../.."
 source config.sh
-test "$(git -C "$PW_PACKAGE" rev-parse HEAD)" = c17d44d10ef37f233fde847a2a0ddfad5afabe28
+test "$(git -C "$PW_PACKAGE" rev-parse "HEAD^{tree}")" = 4972883c9fd8e3bf952d22fa0825a38c03eb8ca2
 test -z "$(git -C "$PW_PACKAGE" status --porcelain)"
 main="$PWD/secondary/recomputed"
 audit="$PWD/secondary/ot_audit_final"

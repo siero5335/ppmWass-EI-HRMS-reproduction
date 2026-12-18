@@ -11,6 +11,9 @@ get_arg <- function(name, default = NULL) {
 }
 
 EXPECTED_COMMIT <- "c17d44d10ef37f233fde847a2a0ddfad5afabe28"
+# The public tag v0.0.3 (commit 5ff9bb0) has the same file tree as the
+# archived commit above, so the package is checked by its tree.
+EXPECTED_TREE <- "4972883c9fd8e3bf952d22fa0825a38c03eb8ca2"
 EXPECTED_SOURCE_MSP_SHA256 <-
   "a3609e55d5655168d4ddec82cd4c2a764ec6c505eeaedf503c34b0f4e158a03f"
 EXPECTED_BASELINE_RDS_SHA256 <-
@@ -109,11 +112,14 @@ if (!requireNamespace("transport", quietly = TRUE)) {
 git_commit <- trimws(system2(
   "git", c("-C", repo_dir, "rev-parse", "HEAD"), stdout = TRUE
 ))
+git_tree <- trimws(system2(
+  "git", c("-C", repo_dir, "rev-parse", "HEAD^{tree}"), stdout = TRUE
+))
 git_status <- system2(
   "git", c("-C", repo_dir, "status", "--porcelain"), stdout = TRUE
 )
-if (!identical(git_commit, EXPECTED_COMMIT)) {
-  fail("Package commit mismatch: ", git_commit)
+if (!identical(git_tree, EXPECTED_TREE)) {
+  fail("Package tree mismatch: ", git_tree)
 }
 if (length(git_status)) fail("Package tree must be clean before preparation")
 

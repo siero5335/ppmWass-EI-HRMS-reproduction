@@ -26,12 +26,14 @@ identity_search <- function(query, p) {
   ans
 }
 
-# Each checkpoint is local to one method, input, script version and condition.
+# Each checkpoint is local to one method, input, script version, package tree
+# and condition.
 cache <- file.path(output_dir,"checkpoints")
 dir.create(cache,showWarnings=FALSE)
 key_files <- c("analysis/secondary/perturb.R","analysis/secondary/additional_scores.R",
                "R/scoring.R",recetox_msp)
-key <- list(md5=tools::md5sum(key_files),method=methods,seed=base_seed,
+package_tree <- system2("git",c("-C",repo_dir,"rev-parse","HEAD^{tree}"),stdout=TRUE)
+key <- list(md5=tools::md5sum(key_files),package_tree=package_tree,method=methods,seed=base_seed,
             max_spectra=max_spectra,smoke=smoke,params=params)
 key_path <- file.path(cache,"settings.rds")
 if(file.exists(key_path)) stopifnot(identical(readRDS(key_path),key)) else saveRDS(key,key_path)

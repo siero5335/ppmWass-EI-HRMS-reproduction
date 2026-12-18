@@ -1,14 +1,14 @@
 # Settings for run_primary.sh and run_secondary.sh. Edit the paths, then
 # source this file from the folder that contains it.
 
-# Public checkout for validation
-# (https://github.com/siero5335/ppmWass, commit e00a901ffc57a2c5a2ca7210b57b2153af17f2c4).
+# ppmWass 0.0.3 checkout (https://github.com/siero5335/ppmWass, tag v0.0.3,
+# commit 5ff9bb01fe9267e3ca55b66503cb9406f291e86b).
 export PW_PACKAGE="${PW_PACKAGE:-$PWD/ppmWass}"
 # Folder with RECETOX_merged.msp and HREI-MSDB.msp (see README.md).
 export PW_INPUTS="${PW_INPUTS:-$PWD/inputs}"
 # Original analysis bundle, required only with --with-licensed.
 export PW_BUNDLE="${PW_BUNDLE:-}"
-export PW_CORES="${PW_CORES:-6}"
+export PW_CORES="${PW_CORES:-5}"
 export R_LIBS="$PWD/lib"
 
 # One thread per R process.

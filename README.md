@@ -1,10 +1,13 @@
 # Reproduction code for "A ppm-aware optimal-transport dissimilarity for accurate-mass GC–EI–HRMS library search"
 
-The reported analysis used **ppmWass 0.0.3** at archived commit
-`c17d44d10ef37f233fde847a2a0ddfad5afabe28`. That commit is absent from the
-public [ppmWass repository](https://github.com/siero5335/ppmWass) after its history reset.
-The public checkout below provides an independently tested way to reproduce
-the primary results. The saved tables retain their original provenance.
+The reported analysis used **ppmWass 0.0.3**, published as tag
+[`v0.0.3`](https://github.com/siero5335/ppmWass/tree/v0.0.3) (commit
+`5ff9bb01fe9267e3ca55b66503cb9406f291e86b`). The calculations were run from
+the development commit `c17d44d10ef37f233fde847a2a0ddfad5afabe28`, which is
+recorded in the saved results. The tag has the same file tree
+(`4972883c9fd8e3bf952d22fa0825a38c03eb8ca2`) and was published without the
+development history, so the two commits contain identical code. The scripts
+check the package by this tree hash.
 
 ## Quick start
 
@@ -16,7 +19,7 @@ to a new `redraw_*/output/` folder. Figure S1 requires licensed results.
 
 | Path | Contents |
 |---|---|
-| `run_primary.sh` | Primary fragment-only analysis (Table 1, Tables S10–S12, reranking, Figure 1). A few minutes with six cores. |
+| `run_primary.sh` | Primary fragment-only analysis (Table 1, Tables S10–S12, reranking, Figure 1). A few minutes with five cores. |
 | `run_secondary.sh` | Public HRMS analyses (Tables S2–S3 and S7–S9, Figures S2–S6). Allow many hours. Licensed stages are optional. |
 | `redraw_figures.sh` | Redraws Figure 1 and Figures S2–S6 from `results/` without spectra. |
 | `config.sh` | Paths to the package, public inputs and optional original bundle. |
@@ -52,28 +55,28 @@ to a new `redraw_*/output/` folder. Figure S1 requires licensed results.
 
 ## Requirements
 
-R 4.5.2 was used, with transport 0.15.4, msentropy 0.1.4, ggplot2 4.0.3,
-patchwork 1.3.2 and ragg 1.5.2 (full session information in
-`results/tables/primary/session.txt`). The package imports dplyr, tibble,
+R 4.5.2 was used, with transport 0.15-4, msentropy 0.1.4, ggplot2 4.0.3,
+patchwork 1.3.2 and ragg 1.5.2. The saved `results/tables/primary/session.txt`
+lists base packages only; `run_primary.sh` now loads ppmWass, transport and
+msentropy before it records the session. The package imports dplyr, tibble,
 magrittr, stringr, readr, tidyr and Matrix. The secondary drivers also use
 pkgload 1.5.3, digest 0.6.39, jsonlite 2.0.0 and approxOT 1.2 (Sinkhorn
 diagnostic only; see `results/tables/secondary/main_clean/main_sessionInfo_tol15.txt`).
 
 We used `ot_method = "exact"` with the R package `transport` for the reported
-ppmWass searches and the primary reproduction run. The public version
-(0.0.3.9001) also includes an optional `exact_sparse` solver. Building this
-version from source requires Rcpp and a C++ compiler even though the study
-did not use `exact_sparse`.
-
-From this directory, get the public package source (0.0.3.9001) for validation:
+ppmWass searches. From this directory, get the package version used in the
+study:
 
 ```bash
-git clone https://github.com/siero5335/ppmWass.git
-git -C ppmWass checkout e00a901ffc57a2c5a2ca7210b57b2153af17f2c4
+git clone --branch v0.0.3 https://github.com/siero5335/ppmWass.git
+git -C ppmWass rev-parse "HEAD^{tree}"  # 4972883c9fd8e3bf952d22fa0825a38c03eb8ca2
 ```
 
 `run_primary.sh` installs this checkout into `lib/` and uses it for all
-calculations.
+calculations. The later public version 0.0.3.9001 (`main`, commit `e00a901`)
+was also tested for the primary analysis (see Verification). It adds an
+optional `exact_sparse` solver, which the study did not use; building it
+from source requires Rcpp and a C++ compiler.
 
 ## Input data
 
@@ -125,10 +128,12 @@ are excluded from the default run. The stored numerical checks are in
 ## Verification
 
 [PROVENANCE.csv](PROVENANCE.csv) maps the reorganized files to their sources.
-On the analysis Mac, a primary rerun with public commit `e00a901` reproduced
-all 17 CSV outputs, the eight distance files and Figure 1 (PNG) byte for byte.
-The public package added a `name` column to the metadata in `processed.rds`.
-All original columns and both spectral representations matched.
+The saved results were produced with commit `c17d44d`, whose code is
+identical to tag `v0.0.3`. On the analysis Mac, a primary rerun with the later
+public commit `e00a901` (0.0.3.9001) also reproduced all 17 CSV outputs, the
+eight distance files and Figure 1 (PNG) byte for byte. That version added a
+`name` column to the metadata in `processed.rds`. All original columns and
+both spectral representations matched.
 
 Redrawing from summaries reproduced all six distributed PNGs byte for byte.
 Plot rendering can vary with fonts and operating systems. The secondary

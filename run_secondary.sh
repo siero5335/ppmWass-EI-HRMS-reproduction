@@ -14,9 +14,10 @@ if [ ! -f output/session.txt ] || [ ! -f lib/ppmWass/DESCRIPTION ]; then
   echo "Run bash run_primary.sh first." >&2; exit 1
 fi
 if [ "$PW_INCLUDE_LICENSED" = yes ]; then
-  if [ "$(git -C "$PW_PACKAGE" rev-parse HEAD)" != c17d44d10ef37f233fde847a2a0ddfad5afabe28 ] ||
+  # v0.0.3 (5ff9bb0) and the archived commit c17d44d share this file tree.
+  if [ "$(git -C "$PW_PACKAGE" rev-parse "HEAD^{tree}")" != 4972883c9fd8e3bf952d22fa0825a38c03eb8ca2 ] ||
      [ -n "$(git -C "$PW_PACKAGE" status --porcelain)" ]; then
-    echo "Licensed runs require the clean archived ppmWass 0.0.3 checkout. See analysis/nominal/README.md." >&2
+    echo "Licensed runs require a clean ppmWass 0.0.3 checkout (tag v0.0.3). See analysis/nominal/README.md." >&2
     exit 1
   fi
   : "${PW_BUNDLE:?Set PW_BUNDLE to the original analysis bundle. See analysis/nominal/README.md.}"
